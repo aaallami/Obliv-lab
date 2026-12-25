@@ -8,7 +8,7 @@ const STATUS={published:['Published',''],accepted:['Accepted',''],preprint:['Pre
 async function loadPubs(){
   const host=document.getElementById('pubs'); if(!host) return;
   const pubs=await (await fetch('data/publications.json')).json();
-  const fmtAuthor=a=>{let s=a.endsWith('*'),n=a.replace('*',''); if(n==='Ali Allami') return `<b>${n}</b>`; return s?`<span class="s" title="Student mentored by Dr. Allami">${n}*</span>`:n;};
+  const fmtAuthor=a=>{let s=a.endsWith('*'),n=a.replace('*',''); if(n==='Ali Allami') return `<b>${n}</b>`; return s?`<span class="s" title="Student mentored or co-mentored by Dr. Allami">${n}*</span>`:n;};
   function render(f){
     const list=pubs.filter(p=>f==='all'||p.status===f);
     let html='',yr=null,i=list.length;
