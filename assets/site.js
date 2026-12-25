@@ -4,7 +4,7 @@ document.querySelector('.menu')?.addEventListener('click',()=>document.querySele
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.1});
 document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
 // publications
-const STATUS={published:['Published',''],submitted:['Under review','gold'],preparation:['In preparation','grey'],thesis:['Thesis','grey']};
+const STATUS={published:['Published',''],accepted:['Accepted',''],preprint:['Preprint','grey'],submitted:['Under review','gold'],preparation:['In preparation','grey'],thesis:['Thesis','grey']};
 async function loadPubs(){
   const host=document.getElementById('pubs'); if(!host) return;
   const pubs=await (await fetch('data/publications.json')).json();
